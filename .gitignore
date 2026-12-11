@@ -1,0 +1,18 @@
+# Datasets
+data/
+
+# Python environment and cache
+.venv/
+__pycache__/
+
+# Compiled C++ object files and executables
+*.o
+*.out
+*.exe
+*.app
+*.dSYM/
+bin/
+build/
+
+# macOS metadata
+.DS_Store
