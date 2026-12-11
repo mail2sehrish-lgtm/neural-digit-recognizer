@@ -1,15 +1,20 @@
 #include <iostream>
 #include "loader.hpp"
+#include "network.hpp"
 
 using namespace std;
 
 int main() {
     vector<Image> test_data = load_csv("data/mnist_test.csv", 5);
+    Network net;
 
-    cout << "Loaded " << test_data.size() << " images.\n\n";
+    Image first = test_data[0];
+    vector<double> output = net.forward(first.pixels);
 
-    if (!test_data.empty()) {
-        print_image(test_data[0]);
+    cout << "True Label: " << first.label << "\n\n";
+    cout << "Untrained Network Output:\n";
+    for (int i = 0; i < 10; i++) {
+        cout << "Digit " << i << ": " << output[i] << "\n";
     }
 
     return 0;
